@@ -182,7 +182,14 @@ async function submitCreate() {
 async function runAction(action: string, row: EntryRow) {
   errorMessage.value = ''
   try {
-    const result = await applyAction(meta.key, Number(row.id), action)
+    let remark: string | undefined
+    const remarkLabel = meta.actionRemarks?.[action]
+    if (remarkLabel) {
+      const input = window.prompt(`请输入${remarkLabel}`)
+      if (input === null) return
+      remark = input.trim()
+    }
+    const result = await applyAction(meta.key, Number(row.id), action, remark)
     if (!result.ok) throw new Error(result.message)
     await reload()
   } catch (error) {

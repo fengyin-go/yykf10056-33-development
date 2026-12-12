@@ -38,10 +38,11 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  remark?: string,
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify(remark ? { action, remark } : { action }),
   })
   return await response.json()
 }
@@ -87,6 +88,7 @@ export const CROSS_MODULE_MAP: Record<string, Array<{ label: string; endpoint: s
   ],
   fertilize: [
     { label: '肥力质检建议', endpoint: 'fertilize-quality' },
+    { label: '退仓余料联动', endpoint: 'fertilize-return' },
   ],
   pesticide: [
     { label: '药残检测建议', endpoint: 'pesticide-quality' },

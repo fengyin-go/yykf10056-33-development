@@ -56,6 +56,18 @@ def fertilize_to_quality(fertilize_id: int):
     return result
 
 
+@router.get("/fertilize-return/{fertilize_id}")
+def fertilize_to_return(fertilize_id: int):
+    """施肥记录 → 退仓余料交联：实际用量、可退余量与交联办理进度"""
+    svc = SERVICES.get("fertilize")
+    if not svc:
+        raise HTTPException(500, "fertilize 服务未就绪")
+    result = svc.return_overview(fertilize_id)
+    if not result.get("ok"):
+        raise HTTPException(404, result.get("error", "查询失败"))
+    return result
+
+
 @router.get("/pesticide-quality/{pesticide_id}")
 def pesticide_to_quality(pesticide_id: int):
     """农药喷洒 → 药残检测建议"""
